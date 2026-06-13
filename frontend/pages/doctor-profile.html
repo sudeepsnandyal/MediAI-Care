@@ -1,0 +1,265 @@
+# doctor-profile.html
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Profile - MediAI Care</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="../css/style.css" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <div class="sidebar-brand">
+        <h4 class="text-white fw-bold">
+            <i class="fas fa-heartbeat"></i> MediAI Doctor
+        </h4>
+    </div>
+
+    <div class="sidebar-nav">
+
+        <a href="doctor-dashboard.html" class="sidebar-link">
+            <i class="fas fa-home"></i> Dashboard
+        </a>
+
+        <a href="doctor-appointments.html" class="sidebar-link">
+            <i class="fas fa-calendar-check"></i> Appointments
+        </a>
+
+        <a href="doctor-prescriptions.html" class="sidebar-link">
+            <i class="fas fa-file-prescription"></i> Prescriptions
+        </a>
+
+        <a href="doctor-profile.html" class="sidebar-link active">
+            <i class="fas fa-user-md"></i> My Profile
+        </a>
+
+        <hr>
+
+        <a href="#" onclick="logout()" class="sidebar-link text-danger">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+
+    </div>
+
+</div>
+
+<div class="main-content">
+
+    <div class="topbar d-flex justify-content-between align-items-center">
+
+        <h4 class="fw-bold">
+            <i class="fas fa-user-md text-primary"></i>
+            Doctor Profile
+        </h4>
+
+    </div>
+
+    <div class="container mt-4">
+
+        <div class="card shadow border-0 rounded-4">
+
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">
+                    Profile Information
+                </h5>
+            </div>
+
+            <div class="card-body">
+
+                <form id="profileForm">
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+                            <label>Name</label>
+                            <input
+                                type="text"
+                                id="name"
+                                class="form-control">
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label>Email</label>
+                            <input
+                                type="email"
+                                id="email"
+                                class="form-control"
+                                readonly>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label>Phone</label>
+                            <input
+                                type="text"
+                                id="phone"
+                                class="form-control">
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label>Gender</label>
+                            <select
+                                id="gender"
+                                class="form-select">
+
+                                <option value="">Select</option>
+                                <option>Male</option>
+                                <option>Female</option>
+                                <option>Other</option>
+
+                            </select>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label>City</label>
+                            <input
+                                type="text"
+                                id="city"
+                                class="form-control">
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label>Address</label>
+                            <input
+                                type="text"
+                                id="address"
+                                class="form-control">
+                        </div>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        onclick="updateProfile()"
+                        class="btn btn-primary">
+
+                        <i class="fas fa-save"></i>
+                        Save Changes
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="../js/app.js"></script>
+
+<script>
+
+if(!Auth.requireLogin()){}
+
+async function loadProfile(){
+
+    try{
+
+        const res =
+            await Http.get("/api/auth/profile");
+
+        if(res.success){
+
+            const p = res.data;
+
+            document.getElementById("name").value =
+                p.name || "";
+
+            document.getElementById("email").value =
+                p.email || "";
+
+            document.getElementById("phone").value =
+                p.phone || "";
+
+            document.getElementById("gender").value =
+                p.gender || "";
+
+            document.getElementById("city").value =
+                p.city || "";
+
+            document.getElementById("address").value =
+                p.address || "";
+
+        }
+        else{
+
+            Toast.error(res.message);
+
+        }
+
+    }
+    catch(e){
+
+        Toast.error("Unable to load profile");
+
+    }
+
+}
+
+async function updateProfile(){
+
+    const body={
+
+        name:
+            document.getElementById("name").value,
+
+        phone:
+            document.getElementById("phone").value,
+
+        gender:
+            document.getElementById("gender").value,
+
+        city:
+            document.getElementById("city").value,
+
+        address:
+            document.getElementById("address").value
+
+    };
+
+    try{
+
+        const res =
+            await Http.put("/api/auth/profile",body);
+
+        if(res.success){
+
+            Toast.success("Profile updated successfully");
+
+            loadProfile();
+
+        }
+        else{
+
+            Toast.error(res.message);
+
+        }
+
+    }
+    catch(e){
+
+        Toast.error("Failed to update profile");
+
+    }
+
+}
+
+loadProfile();
+
+</script>
+
+</body>
+</html>
+```

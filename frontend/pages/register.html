@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register – MediAI Care</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <link href="../css/style.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="auth-page">
+
+  <!-- LEFT PANEL -->
+  <div class="auth-left d-none d-lg-flex">
+    <div class="text-center text-white position-relative z-1">
+      <i class="fas fa-heartbeat fa-4x mb-3 opacity-90"></i>
+      <h2 class="fw-bold fs-1">Join MediAI Care</h2>
+      <p class="opacity-75 fs-5 mb-4">Get access to 50+ specialist doctors</p>
+      <div class="d-flex flex-column gap-3 text-start">
+        <div class="d-flex align-items-center gap-3">
+          <div class="avatar-sm bg-white bg-opacity-20 rounded-circle d-flex align-items-center justify-content-center"><i class="fas fa-check text-white fa-sm"></i></div>
+          <span class="opacity-90">Free registration, no hidden charges</span>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+          <div class="avatar-sm bg-white bg-opacity-20 rounded-circle d-flex align-items-center justify-content-center"><i class="fas fa-check text-white fa-sm"></i></div>
+          <span class="opacity-90">Book appointments instantly</span>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+          <div class="avatar-sm bg-white bg-opacity-20 rounded-circle d-flex align-items-center justify-content-center"><i class="fas fa-check text-white fa-sm"></i></div>
+          <span class="opacity-90">AI health assistant 24/7</span>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+          <div class="avatar-sm bg-white bg-opacity-20 rounded-circle d-flex align-items-center justify-content-center"><i class="fas fa-check text-white fa-sm"></i></div>
+          <span class="opacity-90">Digital prescriptions & records</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="auth-right" style="overflow-y:auto; padding: 30px 40px;">
+    <div class="auth-card w-100" style="max-width:500px;">
+      <div class="text-center mb-4">
+        <a href="../index.html" class="text-decoration-none">
+          <i class="fas fa-heartbeat text-primary fa-2x mb-2"></i>
+          <div class="fw-bold fs-5 text-dark">MediAI <span class="text-primary">Care</span></div>
+        </a>
+        <h5 class="fw-bold mt-2 mb-1">Create Your Account</h5>
+        <p class="text-muted small">Start your health journey today</p>
+      </div>
+
+      <div id="errorAlert" class="alert alert-danger py-2 small d-none">
+        <i class="fas fa-exclamation-circle me-1"></i><span id="errorMsg"></span>
+      </div>
+
+      <form id="registerForm" onsubmit="handleRegister(event)">
+        <div class="row g-3">
+          <div class="col-6">
+            <label class="form-label fw-semibold small">First Name *</label>
+            <input type="text" id="firstName" class="form-control" placeholder="John" required/>
+          </div>
+          <div class="col-6">
+            <label class="form-label fw-semibold small">Last Name *</label>
+            <input type="text" id="lastName" class="form-control" placeholder="Doe" required/>
+          </div>
+          <div class="col-12">
+            <label class="form-label fw-semibold small">Email Address *</label>
+            <div class="input-group">
+              <span class="input-group-text bg-light border-end-0"><i class="fas fa-envelope text-muted"></i></span>
+              <input type="email" id="email" class="form-control border-start-0 ps-0" placeholder="your@email.com" required/>
+            </div>
+          </div>
+          <div class="col-12">
+            <label class="form-label fw-semibold small">Phone Number *</label>
+            <div class="input-group">
+              <span class="input-group-text bg-light border-end-0"><i class="fas fa-phone text-muted"></i></span>
+              <input type="tel" id="phone" class="form-control border-start-0 ps-0" placeholder="9876543210" required/>
+            </div>
+          </div>
+          <div class="col-6">
+            <label class="form-label fw-semibold small">Gender *</label>
+            <select id="gender" class="form-select" required>
+              <option value="">Select</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="col-6">
+            <label class="form-label fw-semibold small">Date of Birth</label>
+            <input type="date" id="dob" class="form-control"/>
+          </div>
+          <div class="col-12">
+            <label class="form-label fw-semibold small">Password *</label>
+            <div class="input-group">
+              <span class="input-group-text bg-light border-end-0"><i class="fas fa-lock text-muted"></i></span>
+              <input type="password" id="password" class="form-control border-start-0 ps-0" placeholder="Min 6 characters" required minlength="6"/>
+              <button type="button" class="input-group-text bg-light border-start-0" onclick="togglePwd()">
+                <i class="fas fa-eye text-muted" id="eyeIcon"></i>
+              </button>
+            </div>
+          </div>
+          <div class="col-12">
+            <label class="form-label fw-semibold small">Confirm Password *</label>
+            <div class="input-group">
+              <span class="input-group-text bg-light border-end-0"><i class="fas fa-lock text-muted"></i></span>
+              <input type="password" id="confirmPassword" class="form-control border-start-0 ps-0" placeholder="Re-enter password" required/>
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="terms" required/>
+              <label class="form-check-label small" for="terms">
+                I agree to the <a href="#" class="text-primary">Terms of Service</a> and <a href="#" class="text-primary">Privacy Policy</a>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 rounded-pill py-2 fw-semibold mt-4" id="registerBtn">
+          <i class="fas fa-user-plus me-2"></i>Create Account
+        </button>
+      </form>
+
+      <div class="text-center mt-3">
+        <p class="text-muted small mb-0">Already have an account? <a href="login.html" class="text-primary fw-semibold text-decoration-none">Sign In</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="../js/app.js"></script>
+<script>
+  function togglePwd() {
+    const inp = document.getElementById('password');
+    const icon = document.getElementById('eyeIcon');
+    inp.type = inp.type === 'password' ? 'text' : 'password';
+    icon.classList.toggle('fa-eye');
+    icon.classList.toggle('fa-eye-slash');
+  }
+
+  async function handleRegister(e) {
+    e.preventDefault();
+    const password = document.getElementById('password').value;
+    const confirm  = document.getElementById('confirmPassword').value;
+
+    if (password !== confirm) {
+      document.getElementById('errorMsg').textContent = 'Passwords do not match!';
+      document.getElementById('errorAlert').classList.remove('d-none');
+      return;
+    }
+
+    const btn = document.getElementById('registerBtn');
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Creating account...';
+    btn.disabled = true;
+    document.getElementById('errorAlert').classList.add('d-none');
+
+    const name = `${document.getElementById('firstName').value} ${document.getElementById('lastName').value}`;
+
+    try {
+      const data = await Http.post('/api/auth/register', {
+        name,
+        email:       document.getElementById('email').value,
+        password,
+        phone:       document.getElementById('phone').value,
+        gender:      document.getElementById('gender').value,
+        dateOfBirth: document.getElementById('dob').value,
+        role: 'PATIENT'
+      });
+
+      if (data.success) {
+        Auth.setSession(data.data);
+        await Swal.fire({ icon: 'success', title: 'Account Created!', text: `Welcome to MediAI Care, ${data.data.name}!`, confirmButtonColor: '#2563eb' });
+        window.location.href = 'patient-dashboard.html';
+      } else {
+        document.getElementById('errorMsg').textContent = data.message || 'Registration failed';
+        document.getElementById('errorAlert').classList.remove('d-none');
+        btn.innerHTML = '<i class="fas fa-user-plus me-2"></i>Create Account';
+        btn.disabled = false;
+      }
+    } catch (err) {
+      document.getElementById('errorMsg').textContent = 'Server error. Please ensure backend is running.';
+      document.getElementById('errorAlert').classList.remove('d-none');
+      btn.innerHTML = '<i class="fas fa-user-plus me-2"></i>Create Account';
+      btn.disabled = false;
+    }
+  }
+</script>
+</body>
+</html>

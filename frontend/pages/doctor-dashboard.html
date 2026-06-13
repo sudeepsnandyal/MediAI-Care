@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Doctor Dashboard – MediAI Care</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <link href="../css/style.css" rel="stylesheet"/>
+</head>
+<body>
+
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="d-flex align-items-center gap-2">
+      <i class="fas fa-heartbeat text-primary fa-lg"></i>
+      <span class="fw-bold text-white">MediAI Doctor</span>
+    </div>
+  </div>
+  <div class="sidebar-nav">
+    <a href="doctor-dashboard.html" class="sidebar-link active"><i class="fas fa-home"></i>Dashboard</a>
+    <a href="doctor-appointments.html" class="sidebar-link"><i class="fas fa-calendar-check"></i>Appointments</a>
+    <a href="doctor-prescriptions.html" class="sidebar-link"><i class="fas fa-file-prescription"></i>Prescriptions</a>
+    <a href="doctor-profile.html" class="sidebar-link"><i class="fas fa-user-md"></i>My Profile</a>
+    <hr class="border-secondary mx-3"/>
+    <a href="#" onclick="Utils.toggleDarkMode()" class="sidebar-link"><i class="fas fa-moon"></i>Dark Mode</a>
+    <a href="#" onclick="logout()" class="sidebar-link text-danger"><i class="fas fa-sign-out-alt"></i>Logout</a>
+  </div>
+</div>
+
+<div class="main-content">
+  <div class="topbar">
+    <div class="d-flex align-items-center gap-3">
+      <button class="btn btn-sm d-lg-none" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+      <h6 class="fw-bold mb-0">Doctor Dashboard</h6>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+      <div class="avatar-sm bg-success text-white rounded-circle d-flex align-items-center justify-content-center fw-bold" id="userAvatar">D</div>
+      <div class="d-none d-md-block">
+        <div class="fw-semibold small" id="userName">Doctor</div>
+        <div class="text-muted" style="font-size:0.75rem" id="userRole">DOCTOR</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="p-4">
+    <!-- WELCOME BANNER -->
+    <div class="glass-card p-4 mb-4" style="background:linear-gradient(135deg,#059669,#047857,#0d9488);border:none;">
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+        <div>
+          <h4 class="text-white fw-bold mb-1">Welcome, <span id="welcomeName">Doctor</span>! 👨‍⚕️</h4>
+          <p class="text-white-50 mb-0">Manage your appointments and patient prescriptions</p>
+        </div>
+        <div class="text-white text-end">
+          <div class="fw-bold fs-4" id="todayCount">-</div>
+          <div class="opacity-75 small">Today's Appointments</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-md-3">
+        <div class="stat-card text-center">
+          <div class="stat-icon bg-primary-soft mx-auto mb-2"><i class="fas fa-calendar text-primary fa-lg"></i></div>
+          <div class="stat-value text-primary" id="totalApts">-</div>
+          <div class="small text-muted">Total Appointments</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card text-center">
+          <div class="stat-icon bg-success-soft mx-auto mb-2"><i class="fas fa-check-circle text-success fa-lg"></i></div>
+          <div class="stat-value text-success" id="completedApts">-</div>
+          <div class="small text-muted">Completed</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card text-center">
+          <div class="stat-icon bg-warning-soft mx-auto mb-2"><i class="fas fa-clock text-warning fa-lg"></i></div>
+          <div class="stat-value text-warning" id="pendingApts">-</div>
+          <div class="small text-muted">Pending</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card text-center">
+          <div class="stat-icon bg-info-soft mx-auto mb-2"><i class="fas fa-rupee-sign text-info fa-lg"></i></div>
+          <div class="stat-value text-info" id="earnings">-</div>
+          <div class="small text-muted">Earnings</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TODAY'S APPOINTMENTS -->
+    <div class="table-card mb-4">
+      <div class="d-flex align-items-center justify-content-between p-4 pb-2">
+        <h6 class="fw-bold mb-0"><i class="fas fa-calendar-day text-primary me-2"></i>Today's Appointments</h6>
+        <span class="badge bg-primary rounded-pill" id="todayBadge">0</span>
+      </div>
+      <div class="table-responsive">
+        <table class="table">
+          <thead><tr><th>Patient</th><th>Time Slot</th><th>Symptoms</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="todayAppointments"><tr><td colspan="5" class="text-center py-3 text-muted">Loading...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- UPCOMING APPOINTMENTS -->
+    <div class="table-card">
+      <div class="p-4 pb-2">
+        <h6 class="fw-bold mb-0"><i class="fas fa-calendar-alt text-success me-2"></i>All Appointments</h6>
+      </div>
+      <div class="table-responsive">
+        <table class="table">
+          <thead><tr><th>Patient</th><th>Date</th><th>Time</th><th>Status</th><th>Fee</th><th>Action</th></tr></thead>
+          <tbody id="allAppointments"><tr><td colspan="6" class="text-center py-3 text-muted">Loading...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRESCRIPTION MODAL -->
+<div class="modal fade" id="rxModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content rounded-4 border-0 shadow-lg">
+      <div class="modal-header border-0" style="background:linear-gradient(135deg,#eff6ff,#dbeafe);">
+        <h5 class="modal-title fw-bold"><i class="fas fa-file-prescription text-primary me-2"></i>Write Prescription</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-4">
+        <input type="hidden" id="rxAppointmentId"/>
+        <div class="mb-3">
+          <label class="form-label fw-semibold small">Diagnosis *</label>
+          <textarea id="rxDiagnosis" class="form-control" rows="2" placeholder="Patient's diagnosis..." required></textarea>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold small">Medicines</label>
+          <div id="medicinesList">
+            <div class="medicine-row row g-2 mb-2 align-items-center">
+              <div class="col-md-3"><input type="text" class="form-control form-control-sm med-name" placeholder="Medicine name"/></div>
+              <div class="col-md-2"><input type="text" class="form-control form-control-sm med-dosage" placeholder="Dosage"/></div>
+              <div class="col-md-2"><input type="text" class="form-control form-control-sm med-freq" placeholder="Frequency"/></div>
+              <div class="col-md-2"><input type="text" class="form-control form-control-sm med-dur" placeholder="Duration"/></div>
+              <div class="col-md-2"><input type="text" class="form-control form-control-sm med-inst" placeholder="Instructions"/></div>
+              <div class="col-md-1"><button class="btn btn-danger btn-sm" onclick="removeMed(this)"><i class="fas fa-times"></i></button></div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-sm btn-outline-primary rounded-pill mt-1" onclick="addMedicine()">
+            <i class="fas fa-plus me-1"></i>Add Medicine
+          </button>
+        </div>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label fw-semibold small">Instructions</label>
+            <textarea id="rxInstructions" class="form-control" rows="2" placeholder="General instructions..."></textarea>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold small">Diet Advice</label>
+            <textarea id="rxDiet" class="form-control" rows="2" placeholder="Diet recommendations..."></textarea>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold small">Lab Tests</label>
+            <input type="text" id="rxLabTests" class="form-control" placeholder="Required lab tests..."/>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold small">Follow-up Date</label>
+            <input type="date" id="rxFollowUp" class="form-control"/>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer border-0">
+        <button class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-primary rounded-pill px-4" onclick="savePrescription()">
+          <i class="fas fa-save me-2"></i>Save Prescription
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="../js/app.js"></script>
+<script>
+  if (!Auth.requireLogin()) {}
+  const user = Auth.getUser();
+  if (user) document.getElementById('welcomeName').textContent = user.name?.split(' ').slice(1).join(' ') || 'Doctor';
+
+  let rxModal = null;
+  document.addEventListener('DOMContentLoaded', () => { rxModal = new bootstrap.Modal(document.getElementById('rxModal')); });
+
+  async function loadDoctorDashboard() {
+    try {
+      const today = new Date().toISOString().split('T')[0];
+     const user = Auth.getUser();
+const res = await Http.get(`/api/appointments/doctor/${user.email}`);
+      const apts = res.data || [];
+
+      document.getElementById('totalApts').textContent = apts.length;
+      document.getElementById('completedApts').textContent = apts.filter(a => a.status === 'COMPLETED').length;
+      document.getElementById('pendingApts').textContent = apts.filter(a => ['SCHEDULED','CONFIRMED'].includes(a.status)).length;
+      const earnings = apts.filter(a => a.status === 'COMPLETED').reduce((s, a) => s + (a.consultationFee || 0), 0);
+      document.getElementById('earnings').textContent = '₹' + earnings.toLocaleString('en-IN');
+
+      const todayApts = apts.filter(a => a.appointmentDate === today);
+      document.getElementById('todayCount').textContent = todayApts.length;
+      document.getElementById('todayBadge').textContent = todayApts.length;
+
+      document.getElementById('todayAppointments').innerHTML = todayApts.length === 0
+        ? `<tr><td colspan="5" class="text-center py-3 text-muted">No appointments today</td></tr>`
+        : todayApts.map(a => `
+          <tr>
+            <td><div class="fw-semibold small">${a.patient?.name || '-'}</div></td>
+            <td class="small">${a.timeSlot}</td>
+            <td class="small text-muted">${a.symptoms?.substring(0,40) || '-'}...</td>
+            <td>${Utils.statusBadge(a.status)}</td>
+            <td>
+              <div class="d-flex gap-1">
+                ${a.status === 'SCHEDULED' ? `<button class="btn btn-xs btn-success rounded-pill px-2" onclick="confirmApt(${a.id})" style="font-size:0.75rem">Confirm</button>` : ''}
+                ${a.status === 'CONFIRMED' ? `<button class="btn btn-xs btn-primary rounded-pill px-2" onclick="openRx(${a.id})" style="font-size:0.75rem">Write Rx</button>` : ''}
+              </div>
+            </td>
+          </tr>`).join('');
+
+      document.getElementById('allAppointments').innerHTML = apts.slice(0,10).map(a => `
+        <tr>
+          <td class="fw-semibold small">${a.patient?.name || '-'}</td>
+          <td class="small">${Utils.formatDate(a.appointmentDate)}</td>
+          <td class="small">${a.timeSlot}</td>
+          <td>${Utils.statusBadge(a.status)}</td>
+          <td class="small">₹${a.consultationFee || 0}</td>
+          <td>
+            ${a.status === 'CONFIRMED' ? `<button class="btn btn-sm btn-primary rounded-pill px-3" onclick="openRx(${a.id})"><i class="fas fa-prescription me-1"></i>Prescription</button>` : '-'}
+          </td>
+        </tr>`).join('');
+    } catch (e) { console.error(e); }
+  }
+
+  async function confirmApt(id) {
+    const res = await Http.put(`/api/appointments/${id}/confirm`, {});
+    if (res.success) { Toast.success('Appointment confirmed!'); loadDoctorDashboard(); }
+    else Toast.error(res.message);
+  }
+
+  function openRx(appointmentId) {
+    document.getElementById('rxAppointmentId').value = appointmentId;
+    document.getElementById('rxDiagnosis').value = '';
+    document.getElementById('rxInstructions').value = '';
+    document.getElementById('rxDiet').value = '';
+    document.getElementById('rxLabTests').value = '';
+    document.getElementById('rxFollowUp').value = '';
+    document.getElementById('medicinesList').innerHTML = getMedicineRow();
+    rxModal.show();
+  }
+
+  function getMedicineRow() {
+    return `<div class="medicine-row row g-2 mb-2 align-items-center">
+      <div class="col-md-3"><input type="text" class="form-control form-control-sm med-name" placeholder="Medicine name"/></div>
+      <div class="col-md-2"><input type="text" class="form-control form-control-sm med-dosage" placeholder="Dosage"/></div>
+      <div class="col-md-2"><input type="text" class="form-control form-control-sm med-freq" placeholder="Frequency"/></div>
+      <div class="col-md-2"><input type="text" class="form-control form-control-sm med-dur" placeholder="Duration"/></div>
+      <div class="col-md-2"><input type="text" class="form-control form-control-sm med-inst" placeholder="Instructions"/></div>
+      <div class="col-md-1"><button class="btn btn-danger btn-sm" onclick="removeMed(this)"><i class="fas fa-times"></i></button></div>
+    </div>`;
+  }
+
+  function addMedicine() { document.getElementById('medicinesList').insertAdjacentHTML('beforeend', getMedicineRow()); }
+  function removeMed(btn) { btn.closest('.medicine-row').remove(); }
+
+  async function savePrescription() {
+    const appointmentId = parseInt(document.getElementById('rxAppointmentId').value);
+    const diagnosis = document.getElementById('rxDiagnosis').value;
+    if (!diagnosis) { Toast.warning('Diagnosis is required'); return; }
+
+    const medicines = [...document.querySelectorAll('.medicine-row')].map(row => ({
+      name: row.querySelector('.med-name')?.value || '',
+      dosage: row.querySelector('.med-dosage')?.value || '',
+      frequency: row.querySelector('.med-freq')?.value || '',
+      duration: row.querySelector('.med-dur')?.value || '',
+      instructions: row.querySelector('.med-inst')?.value || ''
+    })).filter(m => m.name);
+
+    try {
+      const res = await Http.post('/api/prescriptions', {
+        appointmentId, diagnosis, medicines,
+        instructions: document.getElementById('rxInstructions').value,
+        dietAdvice:   document.getElementById('rxDiet').value,
+        labTests:     document.getElementById('rxLabTests').value,
+        followUpDate: document.getElementById('rxFollowUp').value || null
+      });
+      if (res.success) {
+        rxModal.hide();
+        Toast.success('Prescription saved successfully!');
+        loadDoctorDashboard();
+      } else { Toast.error(res.message); }
+    } catch (e) { Toast.error('Failed to save prescription'); }
+  }
+
+  loadDoctorDashboard();
+</script>
+</body>
+</html>

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MediAI Care – AI Health Appointment System</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet"/>
+  <link href="css/style.css" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-glass fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <i class="fas fa-heartbeat text-primary me-2"></i>
+      <span class="fw-bold">MediAI <span class="text-primary">Care</span></span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-center gap-2">
+        <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+        <li class="nav-item"><a class="nav-link" href="#doctors">Doctors</a></li>
+        <li class="nav-item"><a class="nav-link" href="#how-it-works">How It Works</a></li>
+        <li class="nav-item"><a class="nav-link" href="pages/login.html">Login</a></li>
+        <li class="nav-item">
+          <a class="btn btn-primary rounded-pill px-4" href="pages/register.html">Get Started</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero-section">
+  <div class="hero-bg-animation"></div>
+  <div class="container h-100">
+    <div class="row align-items-center h-100 min-vh-100">
+      <div class="col-lg-6 pt-5" data-aos="fade-right">
+        <span class="badge bg-primary-soft text-primary mb-3 px-3 py-2 rounded-pill">
+          <i class="fas fa-robot me-1"></i> AI-Powered Healthcare
+        </span>
+        <h1 class="hero-title">Your Health,<br><span class="text-gradient">Smarter &amp; Simpler</span></h1>
+        <p class="hero-subtitle">Book appointments with top doctors, manage prescriptions, and get instant AI health guidance — all in one platform.</p>
+        <div class="d-flex gap-3 flex-wrap mt-4">
+          <a href="pages/register.html" class="btn btn-primary btn-lg rounded-pill px-5 shadow-hover">
+            <i class="fas fa-calendar-plus me-2"></i>Book Appointment
+          </a>
+          <button onclick="openChat()" class="btn btn-outline-primary btn-lg rounded-pill px-4">
+            <i class="fas fa-robot me-2"></i>Talk to AI Doctor
+          </button>
+        </div>
+        <div class="hero-stats mt-5 d-flex gap-4 flex-wrap">
+          <div class="stat-pill"><span class="fw-bold text-primary">50+</span><br><small>Specialist Doctors</small></div>
+          <div class="stat-pill"><span class="fw-bold text-primary">10K+</span><br><small>Happy Patients</small></div>
+          <div class="stat-pill"><span class="fw-bold text-primary">4.9★</span><br><small>Patient Rating</small></div>
+        </div>
+      </div>
+      <div class="col-lg-6 d-none d-lg-flex justify-content-end" data-aos="fade-left">
+        <div class="hero-image-wrap">
+          <div class="hero-card glass-card p-4 animate-float">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <div class="avatar-md bg-primary text-white rounded-circle d-flex align-items-center justify-content-center">
+                <i class="fas fa-robot fa-lg"></i>
+              </div>
+              <div>
+                <div class="fw-semibold">MediAI Assistant</div>
+                <small class="text-success"><i class="fas fa-circle fa-xs me-1"></i>Online 24/7</small>
+              </div>
+            </div>
+            <div class="chat-bubble-bot mb-2">I have headache and fever since yesterday 🤒</div>
+            <div class="chat-bubble-ai">Based on your symptoms, this could be viral flu. I recommend rest, hydration, and paracetamol. Would you like to book a General Physician? 💊</div>
+            <div class="d-flex gap-2 mt-3">
+              <button class="btn btn-sm btn-primary rounded-pill px-3">Book Now</button>
+              <button class="btn btn-sm btn-outline-secondary rounded-pill px-3">Tell me more</button>
+            </div>
+          </div>
+          <div class="floating-badge badge-appointment animate-float-delay">
+            <i class="fas fa-check-circle text-success me-1"></i>Appointment Confirmed!
+          </div>
+          <div class="floating-badge badge-prescription animate-float">
+            <i class="fas fa-prescription-bottle text-primary me-1"></i>Prescription Ready
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="py-6 bg-light">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <span class="section-tag">Features</span>
+      <h2 class="section-title">Everything You Need for Better Health</h2>
+      <p class="section-subtitle">MediAI Care brings smart healthcare to your fingertips</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="feature-card h-100">
+          <div class="feature-icon bg-primary-soft"><i class="fas fa-calendar-check text-primary fa-2x"></i></div>
+          <h5 class="mt-3 fw-bold">Smart Appointment Booking</h5>
+          <p class="text-muted">Browse doctors by specialization, experience, rating, and availability. Book in seconds with real-time slot selection.</p>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="feature-card h-100">
+          <div class="feature-icon bg-success-soft"><i class="fas fa-robot text-success fa-2x"></i></div>
+          <h5 class="mt-3 fw-bold">AI Health Assistant</h5>
+          <p class="text-muted">Ask about symptoms, medicines, diet and get intelligent AI-powered responses. Emergency detection included.</p>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+        <div class="feature-card h-100">
+          <div class="feature-icon bg-warning-soft"><i class="fas fa-file-prescription text-warning fa-2x"></i></div>
+          <h5 class="mt-3 fw-bold">Digital Prescriptions</h5>
+          <p class="text-muted">Receive and download PDF prescriptions, track medicines, dosage instructions, and follow-up dates digitally.</p>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="400">
+        <div class="feature-card h-100">
+          <div class="feature-icon bg-danger-soft"><i class="fas fa-user-md text-danger fa-2x"></i></div>
+          <h5 class="mt-3 fw-bold">Verified Specialists</h5>
+          <p class="text-muted">All doctors are verified and approved by admin. View qualifications, experience, patient reviews, and ratings.</p>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="500">
+        <div class="feature-card h-100">
+          <div class="feature-icon bg-info-soft"><i class="fas fa-shield-alt text-info fa-2x"></i></div>
+          <h5 class="mt-3 fw-bold">Secure &amp; Private</h5>
+          <p class="text-muted">JWT authentication, encrypted passwords, role-based access. Your health data is always protected.</p>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="600">
+        <div class="feature-card h-100">
+          <div class="feature-icon bg-purple-soft"><i class="fas fa-chart-line text-purple fa-2x"></i></div>
+          <h5 class="mt-3 fw-bold">Admin Dashboard</h5>
+          <p class="text-muted">Real-time analytics, charts, appointment tracking, revenue reports and complete system management.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how-it-works" class="py-6">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <span class="section-tag">Process</span>
+      <h2 class="section-title">How It Works</h2>
+    </div>
+    <div class="row g-4 align-items-center">
+      <div class="col-md-3 text-center" data-aos="fade-up" data-aos-delay="100">
+        <div class="step-circle">1</div>
+        <h6 class="fw-bold mt-3">Create Account</h6>
+        <p class="text-muted small">Register as a patient in seconds</p>
+      </div>
+      <div class="col-md-1 d-none d-md-block text-center"><i class="fas fa-arrow-right text-primary fa-2x"></i></div>
+      <div class="col-md-3 text-center" data-aos="fade-up" data-aos-delay="200">
+        <div class="step-circle">2</div>
+        <h6 class="fw-bold mt-3">Find a Doctor</h6>
+        <p class="text-muted small">Search by specialization or use AI to find the right specialist</p>
+      </div>
+      <div class="col-md-1 d-none d-md-block text-center"><i class="fas fa-arrow-right text-primary fa-2x"></i></div>
+      <div class="col-md-3 text-center" data-aos="fade-up" data-aos-delay="300">
+        <div class="step-circle">3</div>
+        <h6 class="fw-bold mt-3">Book &amp; Attend</h6>
+        <p class="text-muted small">Book a slot, attend, get prescription</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOCTORS SECTION -->
+<section id="doctors" class="py-6 bg-light">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <span class="section-tag">Our Team</span>
+      <h2 class="section-title">Meet Our Specialist Doctors</h2>
+    </div>
+    <div class="row g-4" id="doctorsGrid">
+      <!-- Loaded dynamically -->
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="doctor-card glass-card">
+          <div class="doctor-avatar bg-primary"><i class="fas fa-user-md fa-3x text-white"></i></div>
+          <div class="p-3">
+            <h6 class="fw-bold mb-0">Dr. Rahul Sharma</h6>
+            <small class="text-primary">Cardiologist</small>
+            <div class="mt-2"><span class="badge bg-primary-soft text-primary">15 yrs exp</span></div>
+            <div class="d-flex align-items-center gap-1 mt-2"><i class="fas fa-star text-warning fa-sm"></i><span class="small fw-bold">4.9</span><span class="text-muted small">(128 reviews)</span></div>
+            <div class="mt-2"><span class="badge bg-success-soft text-success"><i class="fas fa-circle fa-xs me-1"></i>Available</span></div>
+            <a href="pages/doctors.html" class="btn btn-primary btn-sm w-100 mt-3 rounded-pill">Book Appointment</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="doctor-card glass-card">
+          <div class="doctor-avatar bg-success"><i class="fas fa-user-md fa-3x text-white"></i></div>
+          <div class="p-3">
+            <h6 class="fw-bold mb-0">Dr. Priya Patel</h6>
+            <small class="text-success">Dermatologist</small>
+            <div class="mt-2"><span class="badge bg-success-soft text-success">10 yrs exp</span></div>
+            <div class="d-flex align-items-center gap-1 mt-2"><i class="fas fa-star text-warning fa-sm"></i><span class="small fw-bold">4.8</span><span class="text-muted small">(96 reviews)</span></div>
+            <div class="mt-2"><span class="badge bg-success-soft text-success"><i class="fas fa-circle fa-xs me-1"></i>Available</span></div>
+            <a href="pages/doctors.html" class="btn btn-success btn-sm w-100 mt-3 rounded-pill">Book Appointment</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+        <div class="doctor-card glass-card">
+          <div class="doctor-avatar bg-warning"><i class="fas fa-user-md fa-3x text-white"></i></div>
+          <div class="p-3">
+            <h6 class="fw-bold mb-0">Dr. Vikram Nair</h6>
+            <small class="text-warning">Neurologist</small>
+            <div class="mt-2"><span class="badge bg-warning-soft text-warning">12 yrs exp</span></div>
+            <div class="d-flex align-items-center gap-1 mt-2"><i class="fas fa-star text-warning fa-sm"></i><span class="small fw-bold">4.7</span><span class="text-muted small">(74 reviews)</span></div>
+            <div class="mt-2"><span class="badge bg-success-soft text-success"><i class="fas fa-circle fa-xs me-1"></i>Available</span></div>
+            <a href="pages/doctors.html" class="btn btn-warning btn-sm w-100 mt-3 rounded-pill">Book Appointment</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-4"><a href="pages/doctors.html" class="btn btn-outline-primary rounded-pill px-5">View All Doctors</a></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="py-6">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <span class="section-tag">Testimonials</span>
+      <h2 class="section-title">What Our Patients Say</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="testimonial-card glass-card p-4">
+          <div class="stars mb-2">★★★★★</div>
+          <p class="text-muted">"MediAI Care made it so easy to find the right specialist and book an appointment. The AI chatbot helped me understand my symptoms before even seeing a doctor!"</p>
+          <div class="d-flex align-items-center gap-3 mt-3">
+            <div class="avatar-sm bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold">A</div>
+            <div><div class="fw-semibold">Amit Sharma</div><small class="text-muted">Patient, Delhi</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="testimonial-card glass-card p-4">
+          <div class="stars mb-2">★★★★★</div>
+          <p class="text-muted">"I love how I can download my prescription and check my appointment history. The platform is smooth and very professional."</p>
+          <div class="d-flex align-items-center gap-3 mt-3">
+            <div class="avatar-sm bg-success text-white rounded-circle d-flex align-items-center justify-content-center fw-bold">N</div>
+            <div><div class="fw-semibold">Neha Gupta</div><small class="text-muted">Patient, Mumbai</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+        <div class="testimonial-card glass-card p-4">
+          <div class="stars mb-2">★★★★★</div>
+          <p class="text-muted">"As a doctor, the prescription management tool is excellent. I can easily update patient records and they get instant notifications."</p>
+          <div class="d-flex align-items-center gap-3 mt-3">
+            <div class="avatar-sm bg-info text-white rounded-circle d-flex align-items-center justify-content-center fw-bold">R</div>
+            <div><div class="fw-semibold">Dr. Rajan Verma</div><small class="text-muted">Cardiologist</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer-section">
+  <div class="container py-5">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <h5 class="fw-bold text-white mb-3"><i class="fas fa-heartbeat me-2 text-primary"></i>MediAI Care</h5>
+        <p class="text-muted">AI-powered healthcare platform connecting patients with the best doctors, delivering smart appointment booking and prescription management.</p>
+      </div>
+      <div class="col-md-2">
+        <h6 class="text-white mb-3">Quick Links</h6>
+        <ul class="list-unstyled">
+          <li><a href="pages/doctors.html" class="footer-link">Find Doctors</a></li>
+          <li><a href="pages/login.html" class="footer-link">Patient Login</a></li>
+          <li><a href="pages/register.html" class="footer-link">Register</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3">
+        <h6 class="text-white mb-3">Specializations</h6>
+        <ul class="list-unstyled">
+          <li class="footer-link">Cardiology</li>
+          <li class="footer-link">Dermatology</li>
+          <li class="footer-link">Neurology</li>
+          <li class="footer-link">Pediatrics</li>
+        </ul>
+      </div>
+      <div class="col-md-3">
+        <h6 class="text-white mb-3">Emergency</h6>
+        <p class="text-muted">For life-threatening emergencies, please call:</p>
+        <p class="text-primary fw-bold fs-4">📞 112</p>
+        <p class="text-muted small">support@mediaicare.com</p>
+      </div>
+    </div>
+    <hr class="border-secondary mt-4"/>
+    <p class="text-center text-muted mb-0">© 2024 MediAI Care. Built with ❤️ for better healthcare.</p>
+  </div>
+</footer>
+
+<!-- CHATBOT WIDGET -->
+<div id="chatWidget" class="chat-widget" style="display:none;">
+  <div class="chat-widget-header">
+    <div class="d-flex align-items-center gap-2">
+      <div class="avatar-sm bg-white text-primary rounded-circle d-flex align-items-center justify-content-center">
+        <i class="fas fa-robot"></i>
+      </div>
+      <div>
+        <div class="fw-semibold text-white">MediAI Assistant</div>
+        <small class="text-white-50"><i class="fas fa-circle fa-xs me-1"></i>Online</small>
+      </div>
+    </div>
+    <button onclick="closeChat()" class="btn btn-sm text-white"><i class="fas fa-times"></i></button>
+  </div>
+  <div id="chatMessages" class="chat-messages">
+    <div class="chat-msg ai">
+      <div class="chat-bubble-ai">👋 Hello! I'm MediAI, your health assistant. How can I help you today?<br><br>
+        <div class="d-flex flex-wrap gap-1 mt-2">
+          <button class="btn btn-sm btn-outline-primary quick-reply" onclick="quickReply(this)">Book Appointment</button>
+          <button class="btn btn-sm btn-outline-primary quick-reply" onclick="quickReply(this)">Check Symptoms</button>
+          <button class="btn btn-sm btn-outline-primary quick-reply" onclick="quickReply(this)">Medicine Info</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="chat-input-area">
+    <div class="d-flex gap-2">
+      <input type="text" id="chatInput" class="form-control form-control-sm rounded-pill" placeholder="Type your message..." onkeypress="if(event.key==='Enter') sendChatMessage()">
+      <button onclick="sendChatMessage()" class="btn btn-primary btn-sm rounded-pill px-3"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+</div>
+
+<button id="chatToggleBtn" onclick="openChat()" class="chat-toggle-btn btn btn-primary rounded-circle shadow-lg">
+  <i class="fas fa-robot fa-lg"></i>
+  <span class="chat-badge">AI</span>
+</button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="js/app.js"></script>
+<script>
+  AOS.init({ duration: 800, easing: 'ease-in-out', once: true });
+
+  function openChat() {
+    document.getElementById('chatWidget').style.display = 'flex';
+    document.getElementById('chatToggleBtn').style.display = 'none';
+  }
+  function closeChat() {
+    document.getElementById('chatWidget').style.display = 'none';
+    document.getElementById('chatToggleBtn').style.display = 'flex';
+  }
+  function quickReply(btn) {
+    document.getElementById('chatInput').value = btn.textContent;
+    sendChatMessage();
+  }
+  async function sendChatMessage() {
+    const input = document.getElementById('chatInput');
+    const msg = input.value.trim();
+    if (!msg) return;
+    input.value = '';
+
+    const msgs = document.getElementById('chatMessages');
+    msgs.innerHTML += `<div class="chat-msg user"><div class="chat-bubble-user">${msg}</div></div>`;
+    msgs.innerHTML += `<div class="chat-msg ai" id="typing"><div class="chat-bubble-ai"><i class="fas fa-circle-notch fa-spin me-1"></i>Thinking...</div></div>`;
+    msgs.scrollTop = msgs.scrollHeight;
+
+    try {
+      const token = localStorage.getItem('token');
+      const headers = { 'Content-Type': 'application/json' };
+      if (token) headers['Authorization'] = 'Bearer ' + token;
+
+      const res = await fetch(API_BASE + '/api/chatbot/message', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ message: msg })
+      });
+      const data = await res.json();
+      document.getElementById('typing')?.remove();
+      const response = data.data || 'Sorry, I could not process that request.';
+      msgs.innerHTML += `<div class="chat-msg ai"><div class="chat-bubble-ai">${response.replace(/\n/g, '<br>')}</div></div>`;
+    } catch (e) {
+      document.getElementById('typing')?.remove();
+      msgs.innerHTML += `<div class="chat-msg ai"><div class="chat-bubble-ai">⚠️ Unable to connect. Please try again.</div></div>`;
+    }
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+</script>
+</body>
+</html>

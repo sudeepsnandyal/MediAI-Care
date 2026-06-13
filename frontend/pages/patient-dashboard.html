@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Patient Dashboard – MediAI Care</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <link href="../css/style.css" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <a href="../index.html" class="text-decoration-none d-flex align-items-center gap-2">
+      <i class="fas fa-heartbeat text-primary fa-lg"></i>
+      <span class="fw-bold text-white">MediAI Care</span>
+    </a>
+  </div>
+  <div class="sidebar-nav">
+    <a href="patient-dashboard.html" class="sidebar-link active"><i class="fas fa-home"></i>Dashboard</a>
+    <a href="book-appointment.html" class="sidebar-link"><i class="fas fa-calendar-plus"></i>Book Appointment</a>
+    <a href="my-appointments.html" class="sidebar-link"><i class="fas fa-calendar-check"></i>My Appointments</a>
+    <a href="my-prescriptions.html" class="sidebar-link"><i class="fas fa-file-prescription"></i>Prescriptions</a>
+    <a href="doctors.html" class="sidebar-link"><i class="fas fa-user-md"></i>Find Doctors</a>
+    <a href="chatbot.html" class="sidebar-link"><i class="fas fa-robot"></i>AI Assistant</a>
+    <a href="profile.html" class="sidebar-link"><i class="fas fa-user-circle"></i>My Profile</a>
+    <hr class="border-secondary mx-3"/>
+    <a href="#" onclick="Utils.toggleDarkMode()" class="sidebar-link"><i class="fas fa-moon"></i>Dark Mode</a>
+    <a href="#" onclick="logout()" class="sidebar-link text-danger"><i class="fas fa-sign-out-alt"></i>Logout</a>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="d-flex align-items-center gap-3">
+      <button class="btn btn-sm d-lg-none" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+      <div>
+        <h6 class="fw-bold mb-0">Patient Dashboard</h6>
+        <small class="text-muted" id="dateDisplay"></small>
+      </div>
+    </div>
+    <div class="d-flex align-items-center gap-3">
+      <a href="chatbot.html" class="btn btn-sm btn-primary rounded-pill px-3">
+        <i class="fas fa-robot me-1"></i>AI Assistant
+      </a>
+      <div class="d-flex align-items-center gap-2">
+        <div class="avatar-sm bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold" id="userAvatar">P</div>
+        <div class="d-none d-md-block">
+          <div class="fw-semibold small" id="userName">Patient</div>
+          <div class="text-muted" style="font-size:0.75rem" id="userRole">PATIENT</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="p-4">
+    <!-- WELCOME -->
+    <div class="glass-card p-4 mb-4" style="background: linear-gradient(135deg,#2563eb,#1d4ed8,#0d9488); border:none;">
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+        <div>
+          <h4 class="text-white fw-bold mb-1">Good <span id="greeting"></span>, <span id="welcomeName">Patient</span>! 👋</h4>
+          <p class="text-white-50 mb-0">Manage your health appointments and prescriptions</p>
+        </div>
+        <a href="book-appointment.html" class="btn btn-light text-primary rounded-pill px-4 fw-semibold">
+          <i class="fas fa-calendar-plus me-2"></i>Book Appointment
+        </a>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-md-3">
+        <div class="stat-card text-center">
+          <div class="stat-icon bg-primary-soft mx-auto mb-2"><i class="fas fa-calendar-check text-primary fa-lg"></i></div>
+          <div class="stat-value text-primary" id="totalApts">-</div>
+          <div class="small text-muted">Total Appointments</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card text-center">
+          <div class="stat-icon bg-success-soft mx-auto mb-2"><i class="fas fa-check-circle text-success fa-lg"></i></div>
+          <div class="stat-value text-success" id="completedApts">-</div>
+          <div class="small text-muted">Completed</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card text-center">
+          <div class="stat-icon bg-warning-soft mx-auto mb-2"><i class="fas fa-clock text-warning fa-lg"></i></div>
+          <div class="stat-value text-warning" id="upcomingApts">-</div>
+          <div class="small text-muted">Upcoming</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card text-center">
+          <div class="stat-icon bg-info-soft mx-auto mb-2"><i class="fas fa-file-prescription text-info fa-lg"></i></div>
+          <div class="stat-value text-info" id="totalRx">-</div>
+          <div class="small text-muted">Prescriptions</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <!-- RECENT APPOINTMENTS -->
+      <div class="col-lg-8">
+        <div class="table-card">
+          <div class="d-flex align-items-center justify-content-between p-4 pb-3">
+            <h6 class="fw-bold mb-0"><i class="fas fa-calendar-alt text-primary me-2"></i>Recent Appointments</h6>
+            <a href="my-appointments.html" class="btn btn-sm btn-outline-primary rounded-pill">View All</a>
+          </div>
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Doctor</th>
+                  <th>Date</th>
+                  <th>Time</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="appointmentTable">
+                <tr><td colspan="5" class="text-center text-muted py-4"><i class="fas fa-spinner fa-spin me-2"></i>Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUICK ACTIONS -->
+      <div class="col-lg-4">
+        <div class="table-card p-4 mb-4">
+          <h6 class="fw-bold mb-3"><i class="fas fa-bolt text-warning me-2"></i>Quick Actions</h6>
+          <div class="d-flex flex-column gap-2">
+            <a href="book-appointment.html" class="btn btn-primary rounded-pill text-start px-4"><i class="fas fa-plus me-2"></i>Book Appointment</a>
+            <a href="doctors.html" class="btn btn-outline-primary rounded-pill text-start px-4"><i class="fas fa-search me-2"></i>Find Doctors</a>
+            <a href="my-prescriptions.html" class="btn btn-outline-success rounded-pill text-start px-4"><i class="fas fa-prescription me-2"></i>View Prescriptions</a>
+            <a href="chatbot.html" class="btn btn-outline-info rounded-pill text-start px-4"><i class="fas fa-robot me-2"></i>Ask AI Assistant</a>
+          </div>
+        </div>
+
+        <!-- AI CHATBOT SHORTCUT -->
+        <div class="glass-card p-4" style="background:linear-gradient(135deg,#eff6ff,#dbeafe);">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <div class="stat-icon bg-primary text-white"><i class="fas fa-robot fa-lg"></i></div>
+            <div>
+              <div class="fw-bold">AI Health Assistant</div>
+              <div class="text-muted small">Available 24/7</div>
+            </div>
+          </div>
+          <p class="small text-muted mb-3">Ask about symptoms, medicines, and get health advice instantly</p>
+          <a href="chatbot.html" class="btn btn-primary rounded-pill w-100">
+            <i class="fas fa-comments me-2"></i>Start Chat
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="../js/app.js"></script>
+<script>
+  if (!Auth.requireLogin()) {}
+
+  const now = new Date();
+  const hour = now.getHours();
+  document.getElementById('greeting').textContent = hour < 12 ? 'Morning' : hour < 17 ? 'Afternoon' : 'Evening';
+  document.getElementById('dateDisplay').textContent = now.toLocaleDateString('en-IN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+  const user = Auth.getUser();
+  if (user) { document.getElementById('welcomeName').textContent = user.name?.split(' ')[0] || 'Patient'; }
+
+  async function loadDashboard() {
+    try {
+      const data = await Http.get('/api/appointments');
+      if (!data.success) return;
+      const apts = data.data || [];
+
+      document.getElementById('totalApts').textContent = apts.length;
+      document.getElementById('completedApts').textContent = apts.filter(a => a.status === 'COMPLETED').length;
+      document.getElementById('upcomingApts').textContent = apts.filter(a => ['SCHEDULED','CONFIRMED'].includes(a.status)).length;
+
+      const rxData = await Http.get(`/api/prescriptions/patient/${user?.id || 0}`);
+      document.getElementById('totalRx').textContent = rxData.data?.length || 0;
+
+      const tbody = document.getElementById('appointmentTable');
+      const recent = apts.slice(0, 5);
+      if (recent.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="text-center text-muted py-4">No appointments yet. <a href="book-appointment.html">Book your first!</a></td></tr>`;
+        return;
+      }
+      tbody.innerHTML = recent.map(a => `
+        <tr>
+          <td><div class="fw-semibold small">Dr. ${a.doctor?.name || '-'}</div><div class="text-muted" style="font-size:0.75rem">${a.doctor?.specialization || ''}</div></td>
+          <td class="small">${Utils.formatDate(a.appointmentDate)}</td>
+          <td class="small">${a.timeSlot || '-'}</td>
+          <td>${Utils.statusBadge(a.status)}</td>
+          <td>
+            ${a.status === 'SCHEDULED' ? `<button class="btn btn-sm btn-outline-danger rounded-pill" onclick="cancelApt(${a.id})">Cancel</button>` : '-'}
+          </td>
+        </tr>
+      `).join('');
+    } catch (e) {
+      console.error(e);
+    }
+  }
+
+  async function cancelApt(id) {
+    const result = await Toast.confirm('Cancel Appointment', 'Are you sure you want to cancel this appointment?', 'Yes, Cancel');
+    if (result.isConfirmed) {
+      const data = await Http.delete(`/api/appointments/${id}`);
+      if (data.success) { Toast.success('Appointment cancelled'); loadDashboard(); }
+      else Toast.error(data.message);
+    }
+  }
+
+  loadDashboard();
+</script>
+</body>
+</html>

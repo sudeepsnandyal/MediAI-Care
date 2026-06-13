@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login – MediAI Care</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <link href="../css/style.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="auth-page">
+
+  <!-- LEFT PANEL -->
+  <div class="auth-left d-none d-lg-flex">
+    <div class="text-center text-white position-relative z-1">
+      <div class="mb-4">
+        <i class="fas fa-heartbeat fa-4x mb-3 opacity-90"></i>
+        <h2 class="fw-bold fs-1">MediAI Care</h2>
+        <p class="opacity-75 fs-5">Your health, powered by AI</p>
+      </div>
+      <div class="row g-3 mt-4 text-start">
+        <div class="col-6">
+          <div class="glass-card p-3" style="background:rgba(255,255,255,0.12)">
+            <i class="fas fa-robot text-white mb-2 fa-lg"></i>
+            <div class="fw-semibold text-white small">AI Health Assistant</div>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="glass-card p-3" style="background:rgba(255,255,255,0.12)">
+            <i class="fas fa-calendar-check text-white mb-2 fa-lg"></i>
+            <div class="fw-semibold text-white small">Smart Booking</div>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="glass-card p-3" style="background:rgba(255,255,255,0.12)">
+            <i class="fas fa-file-prescription text-white mb-2 fa-lg"></i>
+            <div class="fw-semibold text-white small">Digital Rx</div>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="glass-card p-3" style="background:rgba(255,255,255,0.12)">
+            <i class="fas fa-shield-alt text-white mb-2 fa-lg"></i>
+            <div class="fw-semibold text-white small">Secure & Private</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="auth-right">
+    <div class="auth-card">
+      <div class="text-center mb-4">
+        <a href="../index.html" class="text-decoration-none">
+          <i class="fas fa-heartbeat text-primary fa-2x mb-2"></i>
+          <div class="fw-bold fs-4 text-dark">MediAI <span class="text-primary">Care</span></div>
+        </a>
+        <h5 class="fw-bold mt-3 mb-1">Welcome Back!</h5>
+        <p class="text-muted small">Sign in to your account</p>
+      </div>
+
+      <div id="errorAlert" class="alert alert-danger py-2 small d-none" role="alert">
+        <i class="fas fa-exclamation-circle me-1"></i><span id="errorMsg"></span>
+      </div>
+
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="mb-3">
+          <label class="form-label fw-semibold small">Email Address</label>
+          <div class="input-group">
+            <span class="input-group-text bg-light border-end-0"><i class="fas fa-envelope text-muted"></i></span>
+            <input type="email" id="email" class="form-control border-start-0 ps-0" placeholder="your@email.com" required/>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold small">Password</label>
+          <div class="input-group">
+            <span class="input-group-text bg-light border-end-0"><i class="fas fa-lock text-muted"></i></span>
+            <input type="password" id="password" class="form-control border-start-0 ps-0" placeholder="Enter your password" required/>
+            <button type="button" class="input-group-text bg-light border-start-0" onclick="togglePwd('password')">
+              <i class="fas fa-eye text-muted" id="eyeIcon"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="rememberMe"/>
+            <label class="form-check-label small" for="rememberMe">Remember me</label>
+          </div>
+          <a href="#" class="text-primary small text-decoration-none">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 rounded-pill py-2 fw-semibold" id="loginBtn">
+          <i class="fas fa-sign-in-alt me-2"></i>Login
+        </button>
+      </form>
+
+      <div class="text-center mt-4">
+        <p class="text-muted small">Don't have an account? <a href="register.html" class="text-primary fw-semibold text-decoration-none">Register Now</a></p>
+        <a href="../index.html" class="text-muted small text-decoration-none"><i class="fas fa-arrow-left me-1"></i>Back to Home</a>
+      </div>
+
+      <!-- Demo Credentials -->
+      <div class="mt-4 p-3 rounded-3 bg-light">
+        <p class="small fw-bold text-muted mb-2"><i class="fas fa-info-circle me-1"></i>Demo Credentials</p>
+        <div class="d-flex flex-wrap gap-2">
+          <button onclick="fillDemo('patient@demo.com','demo1234')" class="btn btn-sm btn-outline-primary rounded-pill">Patient</button>
+          <button onclick="fillDemo('doctor@demo.com','demo1234')" class="btn btn-sm btn-outline-success rounded-pill">Doctor</button>
+          <button onclick="fillDemo('admin@demo.com','demo1234')" class="btn btn-sm btn-outline-danger rounded-pill">Admin</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="../js/app.js"></script>
+<script>
+  function togglePwd(id) {
+    const inp = document.getElementById(id);
+    const icon = document.getElementById('eyeIcon');
+    if (inp.type === 'password') { inp.type = 'text'; icon.classList.replace('fa-eye', 'fa-eye-slash'); }
+    else { inp.type = 'password'; icon.classList.replace('fa-eye-slash', 'fa-eye'); }
+  }
+
+  function fillDemo(email, pwd) {
+    document.getElementById('email').value = email;
+    document.getElementById('password').value = pwd;
+  }
+
+  function showError(msg) {
+    document.getElementById('errorMsg').textContent = msg;
+    document.getElementById('errorAlert').classList.remove('d-none');
+  }
+
+  async function handleLogin(e) {
+    e.preventDefault();
+    const btn = document.getElementById('loginBtn');
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Logging in...';
+    btn.disabled = true;
+    document.getElementById('errorAlert').classList.add('d-none');
+
+    try {
+      const data = await Http.post('/api/auth/login', {
+        email: document.getElementById('email').value,
+        password: document.getElementById('password').value
+      });
+
+      if (data.success) {
+        Auth.setSession(data.data);
+        const role = data.data.role;
+        if (role === 'ADMIN')        window.location.href = '../pages/admin-dashboard.html';
+        else if (role === 'DOCTOR')  window.location.href = '../pages/doctor-dashboard.html';
+        else                          window.location.href = '../pages/patient-dashboard.html';
+      } else {
+        showError(data.message || 'Invalid credentials');
+        btn.innerHTML = '<i class="fas fa-sign-in-alt me-2"></i>Login';
+        btn.disabled = false;
+      }
+    } catch (err) {
+      showError('Server error. Please check if backend is running.');
+      btn.innerHTML = '<i class="fas fa-sign-in-alt me-2"></i>Login';
+      btn.disabled = false;
+    }
+  }
+
+  // Redirect if already logged in
+  if (Auth.isLoggedIn()) {
+    const role = Auth.getRole();
+    if (role === 'ADMIN') window.location.href = '../pages/admin-dashboard.html';
+    else if (role === 'DOCTOR') window.location.href = '../pages/doctor-dashboard.html';
+    else window.location.href = '../pages/patient-dashboard.html';
+  }
+</script>
+</body>
+</html>
